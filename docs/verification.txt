@@ -1,0 +1,36 @@
+$ PYTHON=/workspace/nextwork-portfolio/.venv/bin/python bash build.sh
+
+prototype.ldr: 105 parts
+desk-buddy-final.ldr: 104 parts
+desk-buddy-final-sleepy.ldr: 103 parts
+== prototype audit (expected to FAIL: floating antenna, lifted foot, unstable)
+prototype.ldr: {'com': (60, 47), 'margin': 0, 'parts': 105, 'assemblies': 2}
+  PASS  library
+  PASS  collisions
+  FAIL  connectivity
+  FAIL  ground_plane
+  FAIL  stability
+  PASS  part_count_100_110
+   - 2 separate assemblies; floating group(s) at lines [[109, 110]]
+   - feet not on one ground plane: bottoms at [0.0, 8.0] LDU
+   - centre of mass (60, 47) LDU is outside the support polygon
+== final
+desk-buddy-final.ldr: {'com': (60, 46), 'margin': 34, 'parts': 104, 'assemblies': 1}
+  PASS  library
+  PASS  collisions
+  PASS  connectivity
+  PASS  ground_plane
+  PASS  stability
+  PASS  part_count_100_110
+== secret mission
+swap out: [('4073', 0, 40.0, 0.0, 296.0), ('4073', 0, 60.0, 0.0, 296.0)]
+swap in:  [('3023', 0, 40.0, 0.0, 296.0)]
+OK: expression swap touches only the face module, reuses inventory part/colour combinations, and the swapped model passes every check
+wrote docs/prototype.svg
+wrote docs/desk-buddy-final.svg
+wrote docs/instructions.html
+wrote docs/desk-buddy-sleepy.svg
+...                                                                      [100%]
+3 passed in 0.05s
+
+[exit code 0]
